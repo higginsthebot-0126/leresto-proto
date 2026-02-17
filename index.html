@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>LeResto — prototype</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="style.css" />
+
+  <meta name="theme-color" content="#ffffff" />
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <div class="brand__dot" aria-hidden="true"></div>
+        <div>
+          <div class="brand__name">LeResto</div>
+          <div class="brand__tag">Map-first · friends-only (prototype)</div>
+        </div>
+      </div>
+
+      <div class="top__right">
+        <button id="btnFriends" class="iconbtn" type="button" aria-label="Friends">👥</button>
+        <button id="btnMe" class="avatar" type="button" aria-label="Profile">
+          <span class="avatar__txt">HR</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="search">
+      <div class="search__box">
+        <span class="search__icon" aria-hidden="true">⌕</span>
+        <input id="q" class="search__input" placeholder="Rechercher un lieu…" autocomplete="off" />
+        <button id="btnClear" class="search__clear" type="button" aria-label="Clear">×</button>
+      </div>
+      <div class="chips" id="chips">
+        <button class="chip chip--active" data-filter="all" type="button">Tout</button>
+        <button class="chip" data-filter="friends" type="button">Amis</button>
+        <button class="chip" data-filter="me" type="button">Moi</button>
+      </div>
+    </section>
+
+    <main class="main">
+      <div id="map" class="map"></div>
+
+      <button id="btnAdd" class="fab" type="button" aria-label="Add">＋</button>
+
+      <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+      <!-- Bottom Sheet: Place -->
+      <section id="sheet" class="sheet sheet--peek" aria-hidden="false">
+        <div class="sheet__handle" id="sheetHandle" aria-hidden="true"></div>
+        <div class="sheet__content">
+          <div class="placehead">
+            <div>
+              <div id="placeName" class="placehead__name">Choisis un pin</div>
+              <div id="placeAddr" class="placehead__addr">Tape sur un marqueur pour ouvrir la fiche.</div>
+            </div>
+            <button id="btnSave" class="btn btn--primary" type="button">Save</button>
+          </div>
+
+          <div class="row row--spaced">
+            <div class="avatars" id="savedBy"></div>
+            <div class="meta" id="savedByTxt"></div>
+          </div>
+
+          <div class="tags" id="tags"></div>
+
+          <div class="note" id="note"></div>
+
+          <div class="actions">
+            <button id="btnOpenMaps" class="btn" type="button">Open in Maps</button>
+            <button id="btnEdit" class="btn btn--ghost" type="button">Edit</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Modal: Friends (mock) -->
+      <div id="friendsModal" class="modal hidden" role="dialog" aria-modal="true">
+        <div class="modal__card">
+          <div class="modal__head">
+            <div class="modal__title">Amis</div>
+            <button class="iconbtn" id="btnCloseFriends" type="button" aria-label="Close">✕</button>
+          </div>
+          <div id="friendsList" class="friends"></div>
+          <div class="modal__foot">
+            <div class="fine">Prototype: comptes & auth seront en V1 (magic link + Google + Apple).</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal: Edit place (local prototype) -->
+      <div id="editModal" class="modal hidden" role="dialog" aria-modal="true">
+        <div class="modal__card">
+          <div class="modal__head">
+            <div class="modal__title">Modifier</div>
+            <button class="iconbtn" id="btnCloseEdit" type="button" aria-label="Close">✕</button>
+          </div>
+          <div class="form">
+            <label class="label">Nom</label>
+            <input id="fName" class="input" />
+            <label class="label">Tags (séparés par virgule)</label>
+            <input id="fTags" class="input" placeholder="brunch, date, rooftop" />
+            <label class="label">Note</label>
+            <textarea id="fNote" class="textarea" rows="3" placeholder="Pourquoi tu le recommandes…"></textarea>
+            <div class="row">
+              <button id="btnSaveEdit" class="btn btn--primary" type="button">Enregistrer</button>
+              <button id="btnCancelEdit" class="btn btn--ghost" type="button">Annuler</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <footer class="foot">
+      <div class="fine">Leaflet + OpenStreetMap · UI-first prototype · données mock + local edits</div>
+    </footer>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
